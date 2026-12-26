@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BULK MODE — Skinny to Lean Muscle Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c; --bg2:#0b0e15; --surface:#10131c; --surface2:#151a25;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#e9edf6; --muted:#98a2b6; --dim:#6b7488;
+  --lime:#7cff6b; --lime2:#22c55e; --amber:#ffb14d; --violet:#a78bfa; --danger:#ff5470;
+  --grad:linear-gradient(100deg,#7cff6b,#22d3ee 45%,#a78bfa);
+  --r:18px; --r-sm:12px;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:300; line-height:1.6; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-3;
+  background:
+    radial-gradient(900px 500px at 12% -5%, rgba(34,197,94,.16), transparent 65%),
+    radial-gradient(800px 520px at 88% 8%, rgba(124,255,107,.10), transparent 60%),
+    radial-gradient(700px 600px at 50% 105%, rgba(167,139,250,.10), transparent 65%),
+    var(--bg);
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.55}
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{width:min(1180px,92vw);margin:0 auto;position:relative}
+section{padding:96px 0;position:relative}
+.section-head{margin-bottom:44px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(124,255,107,.28);background:rgba(124,255,107,.06);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.section-head h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
+.section-head h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{color:var(--muted);max-width:720px;font-size:16px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+/* ---------- nav ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:transparent}
+.progress span{display:block;height:100%;width:0%;background:var(--grad);box-shadow:0 0 18px rgba(124,255,107,.8);transition:width .12s linear}
+nav{position:fixed;top:3px;left:0;right:0;z-index:70;backdrop-filter:blur(18px);background:rgba(7,8,12,.72);border-bottom:1px solid var(--line)}
+.nav-in{width:min(1240px,94vw);margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 0}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:.06em;display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo b{color:var(--lime)}
+.logo .dot{width:9px;height:9px;border-radius:3px;background:var(--lime);box-shadow:0 0 14px var(--lime);transform:rotate(45deg)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:9px;transition:.2s;white-space:nowrap}
+.links a:hover,.links a.active{color:var(--txt);background:rgba(255,255,255,.06)}
+.icon-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer;font-family:'Inter';font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.22s}
+.icon-btn:hover{color:var(--txt);border-color:rgba(124,255,107,.5);box-shadow:0 0 22px -6px var(--lime)}
+.icon-btn.on{color:var(--lime);border-color:rgba(124,255,107,.55);background:rgba(124,255,107,.1)}
+@media(max-width:760px){.links{display:none}}
+/* ---------- hero ---------- */
+.hero{min-height:92vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(40px,8.2vw,104px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+.hero h1 .l1{display:block;color:var(--dim);font-size:.34em;letter-spacing:.32em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.hero h1 .l2{display:block}
+.hero h1 .l2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(124,255,107,.28))}
+.hero p.lead{max-width:640px;color:var(--muted);font-size:clamp(15px,1.6vw,18px);margin:26px 0 34px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-family:'Space Grotesk';font-weight:600;font-size:15px;letter-spacing:.02em;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .22s,box-shadow .25s;overflow:hidden}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(120deg,#7cff6b,#22d3ee);color:#04150a;box-shadow:0 18px 40px -14px rgba(34,197,94,.65)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 26px 54px -16px rgba(34,197,94,.85)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--txt)}
+.btn-ghost:hover{border-color:rgba(124,255,107,.5);transform:translateY(-3px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:9px 15px;font-size:12.5px;color:var(--muted);display:inline-flex;gap:9px;align-items:center;backdrop-filter:blur(6px);transition:.25s}
+.pill:hover{border-color:rgba(124,255,107,.45);color:var(--txt);transform:translateY(-2px)}
+.pill b{color:var(--lime);font-weight:600}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;background:#22d3ee;top:8%;right:6%}
+.orb.b{width:260px;height:260px;background:#7cff6b;bottom:4%;left:2%;animation-delay:-6s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,50px,0) scale(1.18)}}
+/* ---------- cards ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);opacity:0;transition:.4s}
+.card:hover::after{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+@media(max-width:920px){.calc{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500}
+input[type=number],select{
+  width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--txt);
+  border-radius:12px;padding:13px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;outline:none;transition:.2s;appearance:none
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2398a2b6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=number]:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(124,255,107,.12)}
+input[type=number]::-webkit-inner-spin-button{opacity:.4}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.results{display:flex;flex-direction:column;gap:14px}
+.big-num{display:flex;align-items:baseline;gap:8px}
+.big-num .n{font-family:'Space Grotesk';font-size:clamp(34px,4.4vw,54px);font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big-num .u{font-family:'JetBrains Mono';font-size:13px;color:var(--dim)}
+.macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.macro{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.macro .tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.macro .v{font-family:'Space Grotesk';font-size:26px;font-weight:700;margin-top:4px}
+.macro .s{font-size:11.5px;color:var(--dim)}
+.macro .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.macro .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.m-p .v,.m-p .bar i{color:#7cff6b}.m-p .bar i{background:linear-gradient(90deg,#22c55e,#7cff6b)}
+.m-c .v{color:#7cd7ff}.m-c .bar i{background:linear-gradient(90deg,#0891b2,#67e8f9)}
+.m-f .v{color:#ffb14d}.m-f .bar i{background:linear-gradient(90deg,#d97706,#fcd34d)}
+.note{border-left:2px solid rgba(124,255,107,.6);background:rgba(124,255,107,.05);padding:13px 16px;border-radius:0 10px 10px 0;font-size:13.5px;color:#c9d6e6}
+.warn{border-left-color:rgba(255,177,77,.75);background:rgba(255,177,77,.06)}
+/* ---------- workout ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);padding:10px 16px;border-radius:11px;cursor:pointer;font-family:'Space Grotesk';font-size:13px;font-weight:500;transition:.22s;letter-spacing:.02em}
+.tab:hover{color:var(--txt);border-color:var(--line2);transform:translateY(-2px)}
+.tab.on{color:#04150a;background:linear-gradient(120deg,#7cff6b,#22d3ee);border-color:transparent;box-shadow:0 14px 30px -14px rgba(34,197,94,.8)}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.day-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:20px;transition:.28s}
+.day-card:hover{border-color:rgba(124,255,107,.4);transform:translateY(-4px)}
+.day-card h4{font-size:15px;margin-bottom:2px}
+.day-card .sub{font-size:11.5px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.day-card.rest{border-style:dashed;background:rgba(167,139,250,.05)}
+.day-card.rest h4{color:var(--violet)}
+.ex-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.ex-list li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:8px}
+.ex-list li:last-child{border:0;padding-bottom:0}
+.ex-list .n{color:var(--txt);font-weight:400}
+.ex-list .s{font-family:'JetBrains Mono';color:var(--lime);font-size:12px;white-space:nowrap}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.tbl th{background:rgba(255,255,255,.05);text-align:left;padding:13px 14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line)}
+table.tbl td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tbody tr{transition:background .2s}
+table.tbl tbody tr:hover{background:rgba(124,255,107,.05)}
+table.tbl .mono{color:var(--lime);font-size:12.5px}
+.scroll-x{overflow-x:auto;border-radius:14px}
+.tip{color:var(--muted);font-size:13px}
+details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);margin-bottom:12px;overflow:hidden}
+details summary{cursor:pointer;padding:16px 18px;font-family:'Space Grotesk';font-weight:500;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{background:rgba(124,255,107,.06)}
+details[open] summary{border-bottom:1px solid var(--line);color:var(--lime)}
+details .body{padding:16px 18px;color:var(--muted);font-size:14px}
+details .body b{color:var(--txt);font-weight:500}
+/* ---------- meals ---------- */
+.meal-card{display:flex;flex-direction:column;gap:10px}
+.meal-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.meal-card .tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:500}
+.meal-card h4{font-size:16px}
+.meal-card ul{list-style:none;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.meal-card ul li{display:flex;gap:9px;align-items:flex-start}
+.meal-card ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);margin-top:8px;flex:0 0 auto;opacity:.7}
+.kv{display:flex;gap:16px;font-family:'JetBrains Mono';font-size:12.5px}
+.kv span b{color:var(--lime);font-weight:600}
+.total-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:640px){.total-bar{grid-template-columns:repeat(2,1fr)}}
+.tb{background:linear-gradient(180deg,rgba(124,255,107,.08),rgba(255,255,255,.02));border:1px solid rgba(124,255,107,.28);border-radius:14px;padding:16px}
+.tb .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.tb .v{font-family:'Space Grotesk';font-size:24px;font-weight:700;color:var(--lime)}
+/* ---------- tracker ---------- */
+.track-table input{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--txt);font-family:'JetBrains Mono';font-size:13px;text-align:center;outline:none;transition:.2s}
+.track-table input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(124,255,107,.14)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:20px}
+.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .l{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.stat .v{font-family:'Space Grotesk';font-size:26px;font-weight:700;margin-top:4px}
+.verdict{margin-top:20px;border-radius:16px;padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14.5px;color:var(--muted)}
+.verdict b{color:var(--txt)}
+.verdict.good{border-color:rgba(124,255,107,.45);background:rgba(124,255,107,.07);box-shadow:0 0 40px -20px var(--lime)}
+.verdict.bad{border-color:rgba(255,177,77,.5);background:rgba(255,177,77,.07)}
+/* ---------- recovery ---------- */
+.ring{position:relative;width:104px;height:104px;margin-bottom:14px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .track{stroke:rgba(255,255,255,.09)}
+.ring .fill{stroke:var(--lime);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 8px rgba(124,255,107,.6))}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:22px}
+.num-list{counter-reset:n;list-style:none;display:flex;flex-direction:column;gap:12px}
+.num-list li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:14px}
+.num-list li::before{content:"0" counter(n);font-family:'JetBrains Mono';color:var(--lime);font-size:12px;border:1px solid rgba(124,255,107,.35);border-radius:8px;padding:3px 7px;flex:0 0 auto}
+.num-list li b{color:var(--txt);font-weight:500}
+footer{border-top:1px solid var(--line);padding:48px 0 60px;color:var(--dim);font-size:13px}
+footer b{color:var(--muted);font-weight:500}
+/* ---------- fx ---------- */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3.4);opacity:0}}
+.cursor{position:fixed;width:22px;height:22px;border-radius:50%;border:1px solid rgba(124,255,107,.6);pointer-events:none;z-index:99;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s,opacity .3s;opacity:0}
+.cursor.on{opacity:.8}
+.cursor.grow{width:44px;height:44px;border-color:rgba(34,211,238,.8)}
+@media(hover:none){.cursor{display:none}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.float{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media print{nav,.progress,#fx,.cursor,.icon-btn{display:none}body{background:#fff;color:#000}section{padding:14px 0}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="progress"><span id="bar"></span></div>
+<nav><div class="nav-in">
+  <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})"><span class="dot"></span>BULK<b>MODE</b></div>
+  <div class="links">
+    <a href="#calculator">Calories</a>
+    <a href="#workout">Workout</a>
+    <a href="#meals">Meals</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#recovery">Recovery</a>
+  </div>
+  <button class="icon-btn" id="soundBtn" title="Toggle sound effects">SFX: ON</button>
+</div></nav>
+
+<header class="hero">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <h1>
+      <span class="l1">Skinny &rarr; Bulked</span>
+      <span class="l2"><span>Build Muscle</span></span>
+      <span class="l2" style="font-size:.55em;margin-top:14px;color:var(--muted);font-weight:500">Not Just Weight.</span>
+    </h1>
+    <p class="lead">Your complete beginner transformation system: calorie &amp; macro targets, a full weekly workout split, Indian bulking meals, and a tracking system — all in one place. Type in your numbers and the plan adapts to you.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#calculator">Build My Plan <span>&rarr;</span></a>
+      <a class="btn btn-ghost" href="#workout">See The Workout</a>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><b>01</b> Calorie &amp; Macro Calculator</span>
+      <span class="pill"><b>02</b> Adaptive Workout Split</span>
+      <span class="pill"><b>03</b> Indian Bulking Meals</span>
+      <span class="pill"><b>04</b> Progress Tracker</span>
+    </div>
+  </div>
+</header>
+
+<section id="calculator"><div class="wrap">
+  <div class="section-head reveal">
+    <span class="kicker">Step 01 &mdash; Fuel</span>
+    <h2>Your Daily <em>Calorie &amp; Macro</em> Targets</h2>
+    <p>Bulking works on one rule: eat slightly more than you burn, lift progressively, and sleep. Fill your details below and this calculator gives you maintenance calories, a lean surplus, and exact protein / carb / fat grams.</p>
+  </div>
+  <div class="calc">
+    <div class="card reveal">
+      <h3 style="margin-bottom:18px">Your details</h3>
+      <div class="form-grid">
+        <div class="field"><label>Age (years)</label><input type="number" id="age" value="14" min="10" max="80"></div>
+        <div class="field"><label>Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="field"><label>Height (cm)</label><input type="number" id="height" value="165" min="120" max="220"></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" id="weight" value="48" min="25" max="200" step="0.1"></div>
+        <div class="field"><label>Activity level (outside gym)</label><select id="activity">
+          <option value="1.35">Lightly active (school / desk / walking)</option>
+          <option value="1.5" selected>Moderately active (sports, on feet a lot)</option>
+          <option value="1.65">Very active (physical work + training)</option>
+        </select></div>
+        <div class="field"><label>Goal pace</label><select id="pace">
+          <option value="200">Lean &amp; slow (+200 kcal/day)</option>
+          <option value="300" selected>Steady bulk (+300 kcal/day)</option>
+          <option value="400">Aggressive (+400 kcal/day)</option>
+        </select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <button class="btn btn-primary" id="calcBtn">Calculate My Targets</button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+    <div class="results reveal">
+      <div class="card">
+        <div class="kicker" style="margin-bottom:14px">Your Numbers</div>
+        <div class="big-num"><span class="n" id="outMaint">—</span><span class="u">kcal maintenance</span></div>
+        <div class="big-num" style="margin-top:8px"><span class="n" id="outTarget" style="font-size:clamp(26px,3vw,38px)">—</span><span class="u">kcal bulking target / day</span></div>
+        <div class="macro-row" style="margin-top:18px">
+          <div class="macro m-p"><div class="tag">Protein</div><div class="v" id="outP">—</div><div class="s" id="outPs">—</div><div class="bar"><i id="barP"></i></div></div>
+          <div class="macro m-c"><div class="tag">Carbs</div><div class="v" id="outC">—</div><div class="s" id="outCs">—</div><div class="bar"><i id="barC"></i></div></div>
+          <div class="macro m-f"><div class="tag">Fats</div><div class="v" id="outF">—</div><div class="s" id="outFs">—</div><div class="bar"><i id="barF"></i></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:14px;margin-bottom:8px">Daily habits</h4>
+        <div class="kv" style="margin-bottom:12px">
+          <span>Water <b id="outWater">—</b></span><span>Sleep <b>8–9 hrs</b></span><span>Protein <b id="outPkg">—</b></span>
+        </div>
+        <div class="note">How this works: BMR via Mifflin-St Jeor, multiplied by your activity, plus your chosen surplus. Protein is set at <b id="outPkg2" style="color:var(--lime)">1.8 g/kg</b>, fat at 25% of calories, carbs fill the rest — the exact split used for lean gains.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note reveal" style="margin-top:20px">Age check: at <b style="color:var(--txt)">14</b>, keep the surplus modest and skip supplements entirely. Your job is consistent training, protein at each meal, and 8–9 hours of sleep — not aggressive eating. Check in with a parent/doctor before starting, and stop any exercise that hurts (sharp pain, not muscle burn).</div>
+</div></section>
+
+<section id="workout"><div class="wrap">
+  <div class="section-head reveal">
+    <span class="kicker">Step 02 &mdash; Train</span>
+    <h2>Full Weekly <em>Workout Split</em></h2>
+    <p>Pick your equipment and training days. Every session is generated with sets, reps, rest and a form cue. Warm up first, and use the progressive overload rules below to keep growing.</p>
+  </div>
+  <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">
+    <div class="field" style="min-width:220px"><label>Equipment</label><select id="equip">
+      <option value="home">Home — bodyweight only</option>
+      <option value="db">Dumbbells (home)</option>
+      <option value="gym" selected>Full gym</option>
+    </select></div>
+    <div class="field" style="min-width:180px"><label>Days per week</label><select id="days">
+      <option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days</option><option value="6">6 days</option>
+    </select></div>
+    <div class="field" style="min-width:200px;justify-content:flex-end"><label>Experience</label><select id="exp"><option value="beginner" selected>Beginner (0–6 months)</option><option value="early">Early (6–18 months)</option></select></div>
+  </div>
+  <div class="reveal"><div class="day-grid" id="dayGrid"></div></div>
+  <div class="grid g2 reveal" style="margin-top:22px">
+    <div class="card">
+      <h4 style="margin-bottom:10px">Warm-up (5 min, every session)</h4>
+      <ul class="ex-list">
+        <li><span class="n">Jumping jacks / skipping</span><span class="s">2 min</span></li>
+        <li><span class="n">Arm circles + band pull-aparts</span><span class="s">1 min</span></li>
+        <li><span class="n">Leg swings (front &amp; side)</span><span class="s">30s each</span></li>
+        <li><span class="n">Bodyweight squats (slow)</span><span class="s">15 reps</span></li>
+        <li><span class="n">First exercise at 50% weight</span><span class="s">2 sets</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-bottom:10px">Progressive Overload — the growth rule</h4>
+      <p class="tip" style="margin-bottom:10px">Muscles grow only when you ask a little more of them each week. Pick one lever per session:</p>
+      <ul class="num-list">
+        <li><b>Add reps</b> — if you hit the top of the rep range on all sets, add 1–2 reps next time.</li>
+        <li><b>Add weight</b> — once you hit the top of the range for 2 sessions straight, add 2–2.5 kg and drop back to the bottom.</li>
+        <li><b>Add a set</b> — if adding weight isn't possible, add 1 set for 2 weeks.</li>
+        <li><b>Slow down</b> — 3-second lowering = more muscle tension with the same weight.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="margin-bottom:10px">Sample progression (first 8 weeks)</h4>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th>Week</th><th>What to do</th><th>Effort</th></tr></thead><tbody id="progTable"></tbody></table></div>
+  </div>
+</div></section>
+<section id="meals"><div class="wrap">
+  <div class="section-head reveal">
+    <span class="kicker">Step 03 &mdash; Eat</span>
+    <h2>Simple <em>Bulking Meal Plan</em> (Indian)</h2>
+    <p>Pick a diet preference and see a full day: breakfast, lunch, post-workout shake, dinner and evening snack — with rough calories and protein for every meal. Whole foods first; no supplements needed.</p>
+  </div>
+  <div class="tabs reveal" id="dietTabs">
+    <button class="tab on" data-diet="veg">Vegetarian</button>
+    <button class="tab" data-diet="egg">Eggetarian</button>
+    <button class="tab" data-diet="nonveg">Non-Vegetarian</button>
+  </div>
+  <div class="grid g3 reveal" id="mealGrid"></div>
+  <div class="total-bar reveal" id="mealTotals"></div>
+  <div class="note reveal" style="margin-top:18px"><b>How to read this:</b> these are templates, not rigid orders. Swap any item for a similar one (dal &harr; rajma &harr; chana, rice &harr; roti &harr; poha). If you're above or below your calorie target from Step 1, scale the carb portions (rice/roti/oats) — protein sources stay constant.</div>
+</div></section>
+
+<section id="tracker"><div class="wrap">
+  <div class="section-head reveal">
+    <span class="kicker">Step 04 &mdash; Track</span>
+    <h2>Daily <em>Tracking System</em></h2>
+    <p>Copy this table or fill it below — it saves in your browser. Fill 7 days, then read the auto-advice to know exactly how to adjust your food.</p>
+  </div>
+  <div class="card reveal" style="padding:18px">
+    <div class="scroll-x"><table class="tbl track-table"><thead><tr>
+      <th>Day</th><th>Calories</th><th>Protein (g)</th><th>Water (L)</th><th>Sleep (h)</th><th>Weight (kg)</th><th>Trained?</th>
+    </tr></thead><tbody id="trackBody"></tbody></table></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center">
+      <button class="btn btn-primary" id="analyzeBtn">Analyze My Week</button>
+      <button class="btn btn-ghost" id="clearBtn">Clear Table</button>
+      <span class="small muted">Auto-saves in this browser.</span>
+    </div>
+    <div id="trackStats"></div>
+    <div id="verdict"></div>
+  </div>
+</div></section>
+
+<section id="recovery"><div class="wrap">
+  <div class="section-head reveal">
+    <span class="kicker">Step 05 &mdash; Recover</span>
+    <h2>Key <em>Recovery Rules</em></h2>
+    <p>For a naturally skinny body with a fast metabolism, recovery is where the muscle is actually built. Three levers, non-negotiable.</p>
+  </div>
+  <div class="grid g3 reveal">
+    <div class="card" style="text-align:center">
+      <div class="ring" style="margin:0 auto 14px"><svg width="104" height="104"><circle class="track" cx="52" cy="52" r="45"/><circle class="fill" cx="52" cy="52" r="45" id="ringSleep"/></svg><div class="val">8–9h</div></div>
+      <h4 style="margin-bottom:8px">Sleep</h4>
+      <p class="tip">Muscle is rebuilt while you sleep. Same bedtime and wake time every day — yes, weekends too. Screens off 30 minutes before bed.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="ring" style="margin:0 auto 14px"><svg width="104" height="104"><circle class="track" cx="52" cy="52" r="45"/><circle class="fill" cx="52" cy="52" r="45" id="ringWater" style="stroke:#67e8f9;filter:drop-shadow(0 0 8px rgba(103,232,249,.6))"/></svg><div class="val">3 L</div></div>
+      <h4 style="margin-bottom:8px">Hydration</h4>
+      <p class="tip">Aim for roughly 3 litres a day including training. Pale-yellow urine is the simple check. A glass with every meal makes it automatic.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="ring" style="margin:0 auto 14px"><svg width="104" height="104"><circle class="track" cx="52" cy="52" r="45"/><circle class="fill" cx="52" cy="52" r="45" id="ringRest" style="stroke:#a78bfa;filter:drop-shadow(0 0 8px rgba(167,139,250,.6))"/></svg><div class="val">2 days</div></div>
+      <h4 style="margin-bottom:8px">Rest days</h4>
+      <p class="tip">At least 1–2 full rest days weekly. Walking is fine; no lifting the same muscle two days running. Soreness lasting over 3 days = you need more recovery.</p>
+    </div>
+  </div>
+  <div class="grid g2 reveal" style="margin-top:20px">
+    <div class="card">
+      <h4 style="margin-bottom:10px">If you stop gaining weight after 2 weeks</h4>
+      <ul class="num-list">
+        <li><b>First check your tracking</b> — most "plateaus" are under-eating by 200–300 kcal without realising it. Weigh food for one week.</li>
+        <li><b>Add 150–200 kcal/day</b> — one extra banana + peanut butter, or a glass of full-fat milk with dates. Not a whole extra meal.</li>
+        <li><b>Wait 2 weeks, re-measure</b> — aim for +0.25 to 0.5 kg per week. Faster than that means too much fat; slower means add another 150 kcal.</li>
+        <li><b>Keep training progressive</b> — calories only work if the weights are going up. Log every session.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-bottom:10px">Skinny-guy survival kit</h4>
+      <ul class="num-list">
+        <li><b>Never skip breakfast</b> — fast metabolisms can't afford 16-hour gaps. Eat within an hour of waking.</li>
+        <li><b>Liquid calories are your friend</b> — banana milkshake, lassi, smoothies add energy without feeling stuffed.</li>
+        <li><b>Don't turn bulk into junk</b> — a surplus from chips and cola builds fat, not muscle. Keep 80–90% whole foods.</li>
+        <li><b>Weigh yourself 2–3×/week</b>, same time (morning, after toilet, before food) and take the weekly average — daily numbers swing with water and food.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>BULK MODE</b> — a general beginner fitness and nutrition guide, not medical advice. At 14, involve a parent or doctor before starting any training or diet programme. Stop immediately if you feel sharp pain, dizziness or chest discomfort.<br>
+  Built as a single self-contained HTML file — no backend, no tracking, works offline.
+</div></footer>
+
+<div class="cursor" id="cursor"></div>
+<script>
+/* ============ SFX (Web Audio, no files) ============ */
+const SFX = (() => {
+  let ctx = null, on = true;
+  const ac = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+  function tone(freq, dur, type, vol, when) {
+    const c = ac(), o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, c.currentTime + (when || 0));
+    g.gain.exponentialRampToValueAtTime(vol, c.currentTime + (when || 0) + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (when || 0) + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + (when || 0)); o.stop(c.currentTime + (when || 0) + dur + 0.05);
+  }
+  return {
+    toggle() { on = !on; return on; },
+    isOn: () => on,
+    hover() { if (on) tone(520, 0.06, 'sine', 0.025); },
+    click() { if (on) { tone(660, 0.09, 'triangle', 0.06); tone(990, 0.12, 'sine', 0.04, 0.03); } },
+    success() { if (on) { tone(523, 0.12, 'triangle', 0.07); tone(659, 0.14, 'triangle', 0.07, 0.1); tone(784, 0.22, 'triangle', 0.07, 0.2); tone(1046, 0.3, 'sine', 0.05, 0.32); } },
+    warn() { if (on) { tone(330, 0.16, 'sawtooth', 0.03); tone(247, 0.22, 'sawtooth', 0.03, 0.14); } },
+    whoosh() { if (on) { const c = ac(); const n = c.createBufferSource(); const buf = c.createBuffer(1, c.sampleRate * 0.25, c.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2); n.buffer = buf; const g = c.createGain(); g.gain.value = 0.05; n.connect(g); g.connect(c.destination); n.start(); } }
+  };
+})();
+/* ============ FX: particles, cursor, tilt, reveal ============ */
+(() => {
+  const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+  let W, H, parts = [];
+  const mouse = { x: -999, y: -999 };
+  function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  const COUNT = Math.min(90, Math.floor(innerWidth / 14));
+  function spawn() {
+    return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.6,
+      vx: (Math.random() - .5) * .3, vy: -(Math.random() * .35 + .08),
+      hue: Math.random() > .5 ? '124,255,107' : '103,232,249', a: Math.random() * .5 + .15 };
+  }
+  for (let i = 0; i < COUNT; i++) parts.push(spawn());
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  function tick() {
+    cx.clearRect(0, 0, W, H);
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      p.x += p.vx; p.y += p.vy;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 16000) { const f = (16000 - d2) / 16000 * .6; p.x += dx / Math.sqrt(d2) * f; p.y += dy / Math.sqrt(d2) * f; }
+      if (p.y < -10 || p.x < -10 || p.x > W + 10) Object.assign(p, spawn(), { y: H + 10 });
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7);
+      cx.fillStyle = 'rgba(' + p.hue + ',' + p.a + ')'; cx.fill();
+    }
+    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+      if (j - i > 8) break;
+      const a = parts[i], b = parts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 110) { cx.strokeStyle = 'rgba(124,255,107,' + ((110 - d) / 110 * .12) + ')'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+/* cursor */
+const cur = document.getElementById('cursor');
+addEventListener('mousemove', e => { cur.classList.add('on'); cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+document.addEventListener('mouseover', e => { if (e.target.closest('a,button,select,input,summary,.tab')) cur.classList.add('grow'); else cur.classList.remove('grow'); });
+/* progress bar + active nav */
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let curId = '';
+  document.querySelectorAll('section[id]').forEach(s => { if (h.scrollTop >= s.offsetTop - 200) curId = s.id; });
+  document.querySelectorAll('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + curId));
+}, { passive: true });
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+/* tilt cards */
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = 'perspective(900px) rotateY(' + x * 5 + 'deg) rotateX(' + (-y * 5) + 'deg) translateY(-3px)';
+  });
+  c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+});
+/* global sfx */
+document.addEventListener('click', e => {
+  const t = e.target.closest('a,button,summary');
+  if (!t) return;
+  SFX.click();
+  const rect = t.getBoundingClientRect(), r = document.createElement('span');
+  r.className = 'ripple'; r.style.left = (e.clientX - rect.left) + 'px'; r.style.top = (e.clientY - rect.top) + 'px';
+  r.style.width = r.style.height = '14px'; t.style.position = t.style.position || 'relative'; t.style.overflow = 'hidden';
+  t.appendChild(r); setTimeout(() => r.remove(), 650);
+});
+document.addEventListener('mouseover', e => { if (e.target.closest('a,button,summary,.tab,.pill')) SFX.hover(); });
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', () => { const on = SFX.toggle(); soundBtn.textContent = 'SFX: ' + (on ? 'ON' : 'OFF'); soundBtn.classList.toggle('on', on); });
+/* ============ DATA ============ */
+const EX = {
+  home: {
+    push: [['Push-ups', '3', '8–15', '60–90s', 'Body straight, hands under shoulders, lower chest to the floor — don\'t flare elbows.'],
+      ['Pike push-ups', '3', '6–12', '60–90s', 'Hips high, head toward the floor — this hits the shoulders.'],
+      ['Decline push-ups (feet on bed)', '2', '8–12', '60s', 'Feet elevated makes it harder; keep the core tight.'],
+      ['Chair/bench dips', '3', '8–12', '60s', 'Hands on chair edge, elbows pointing back, lower slowly.'],
+      ['Diamond push-ups', '2', '6–10', '60s', 'Thumbs and index fingers form a diamond — triceps burn.'],
+      ['Plank shoulder taps', '3', '20 taps', '45s', 'Don\'t let hips sway; slow taps beat fast ones.']],
+    pull: [['Door/table rows (or towel rows)', '4', '8–12', '60–90s', 'Pull chest to the edge, squeeze shoulder blades, pause 1s.'],
+      ['Backpack rows', '3', '10–15', '60s', 'Fill a backpack with books, row it with one arm, back flat.'],
+      ['Superman hold', '3', '15–20s', '45s', 'Lift chest, arms and legs off the floor; squeeze lower back.'],
+      ['Reverse snow angels', '3', '12–15', '45s', 'Arms sweep from hips to head lying face-down.'],
+      ['Doorway bicep curls (backpack)', '3', '10–15', '60s', 'Any heavy bag works; don\'t swing the body.'],
+      ['Glute bridge', '3', '12–15', '45s', 'Squeeze glutes at the top for 1s; ribs stay down.']],
+    legs: [['Bodyweight squats', '4', '15–25', '60s', 'Chest up, knees track over toes, sit back like a chair.'],
+      ['Bulgarian split squats', '3', '8–12 each leg', '90s', 'Rear foot on bed/chair; front knee stays above ankle.'],
+      ['Walking lunges', '3', '12 each leg', '60s', 'Long steps; push through the heel, not the toe.'],
+      ['Calf raises (on a step)', '4', '15–25', '45s', 'Full range: deep stretch at the bottom, 1s pause at the top.'],
+      ['Wall sit', '3', '30–45s', '45s', 'Thighs parallel to floor, back flat against the wall.'],
+      ['Single-leg glute bridge', '3', '8–12 each leg', '60s', 'Push through the heel; don\'t arch the lower back.']],
+    core: [['Plank', '3', '30–60s', '45s', 'Straight line from head to heels; squeeze glutes to stop hips sagging.'],
+      ['Hanging knee raises (or lying leg raises)', '3', '10–15', '45s', 'Move slowly, lower legs with control — no swinging.'],
+      ['Bicycle crunches', '3', '15 each side', '45s', 'Rotate from the ribs, not just flapping the arms.'],
+      ['Mountain climbers', '3', '30s', '45s', 'Hips level, drive knees fast but controlled.'],
+      ['Side plank', '3', '20–30s each side', '45s', 'Elbow under shoulder, hips pushed high.'],
+      ['Bird dog', '3', '10 each side', '45s', 'Reach opposite arm and leg; balance on the core, move slow.']]
+  },
+  db: {
+    push: [['Dumbbell floor press', '4', '8–12', '90s', 'Elbows ~45° from body, lower until upper arms touch the floor.'],
+      ['Dumbbell shoulder press (seated)', '3', '8–12', '90s', 'Wrists over elbows; don\'t arch the lower back.'],
+      ['Incline push-ups (feet on bench) or decline push-ups', '3', '10–15', '75s', 'Body in one line; deeper reps = more chest.'],
+      ['Dumbbell lateral raises', '3', '12–15', '60s', 'Lead with elbows, pour-water wrists, stop at shoulder height.'],
+      ['Dumbbell overhead triceps extension', '3', '10–15', '60s', 'Keep elbows close, lower behind the head with control.'],
+      ['Dumbbell shrugs', '2', '12–15', '60s', 'Straight up and down; don\'t roll the shoulders.']],
+    pull: [['One-arm dumbbell rows', '4', '8–12', '90s', 'Back flat, pull the elbow to the hip, squeeze at the top.'],
+      ['Dumbbell Romanian deadlift', '3', '10–12', '90s', 'Hinge at hips with a flat back, feel the hamstrings stretch.'],
+      ['Bent-over two-dumbbell rows', '3', '10–15', '75s', 'Chest up, pull to the belly button, no bouncing.'],
+      ['Dumbbell curls', '3', '10–15', '60s', 'Elbows pinned to ribs; squeeze at the top.'],
+      ['Hammer curls', '2', '12–15', '60s', 'Neutral grip — builds the forearm and the bicep brachii.'],
+      ['Straight-arm pullback', '3', '12–15', '60s', 'Hinged over, arms sweep back with straight elbows.']],
+    legs: [['Goblet squats', '4', '10–15', '90s', 'Dumbbell at the chest, knees out, sit deep between the hips.'],
+      ['Dumbbell Bulgarian split squats', '3', '8–12 each leg', '90s', 'Tor upright, front heel planted, push through it.'],
+      ['Dumbbell Romanian deadlift', '3', '10–12', '90s', 'Hips back, dumbbells near the shins, flat back.'],
+      ['Dumbbell walking lunges', '3', '10 each leg', '75s', 'Long steps, torso still, knee never slams the floor.'],
+      ['Standing calf raises', '4', '12–20', '45s', 'Hold dumbbells, 1s pause at the top, deep stretch below.'],
+      ['Dumbbell glute bridge', '3', '12–15', '60s', 'Dumbbell on hips, squeeze glutes, don\'t hyperextend the back.']]
+  },
+  gym: {
+    push: [['Barbell bench press', '4', '6–10', '2 min', 'Shoulder blades pinched and down; bar over mid-chest, feet planted.'],
+      ['Incline dumbbell press', '3', '8–12', '90s', 'Set bench at 30°, don\'t flare elbows; control the bottom.'],
+      ['Overhead press (barbell/dumbbell)', '3', '8–12', '2 min', 'Brace the core, bar moves straight up past the forehead.'],
+      ['Cable/dumbbell lateral raises', '3', '12–15', '60s', 'Lead with the elbows, no swinging.'],
+      ['Triceps rope pushdown', '3', '12–15', '60s', 'Elbows stay pinned; full lockout at the bottom.'],
+      ['Chest fly (cable or pec deck)', '3', '12–15', '75s', 'Arms slightly bent, hug a tree — squeeze 1s.']],
+    pull: [['Pull-ups / lat pulldown', '4', '6–12', '2 min', 'Start each rep from dead hang; drive elbows to ribs, chest to bar.'],
+      ['Barbell row', '4', '8–12', '2 min', 'Hinge at 45°, pull to lower ribs; no jerking with the hips.'],
+      ['Seated cable row', '3', '10–15', '90s', 'Sit tall, squeeze shoulder blades, don\'t lean back far.'],
+      ['Face pulls', '3', '15–20', '60s', 'Pull rope to eyes, elbows high — great for shoulder health.'],
+      ['Barbell/dumbbell curls', '3', '10–15', '60s', 'No swinging; lower over 2–3 seconds.'],
+      ['Hammer curls', '2', '12–15', '60s', 'Neutral grip — hits forearm and the outer bicep.']],
+    legs: [['Barbell back squat', '4', '6–10', '2–3 min', 'Brace hard, sit between the hips, knees track over toes.'],
+      ['Romanian deadlift', '3', '8–12', '2 min', 'Hinge with flat back; feel the hamstring stretch.'],
+      ['Leg press', '3', '10–15', '90s', 'Don\'t lock the knees; lower with control.'],
+      ['Leg curls', '3', '12–15', '60s', 'Pause 1s at full contraction.'],
+      ['Standing calf raises', '4', '12–20', '45s', 'Full stretch, 1s squeeze at the top.'],
+      ['Cable crunch', '3', '12–15', '60s', 'Crunch ribs to hips; hips stay still.']]
+  }
+};
+const DAY_TPL = {
+  3: [['Full Body A', 'push+legs+core'], ['Full Body B', 'pull+legs+core'], ['Full Body C', 'push+pull+core']],
+  4: [['Upper Body', 'push+pull'], ['Lower Body', 'legs+core'], ['Upper Body', 'push+pull'], ['Lower Body', 'legs+core']],
+  5: [['Push Day', 'push'], ['Pull Day', 'pull'], ['Legs & Abs', 'legs+core'], ['Upper Body', 'push+pull'], ['Lower Body', 'legs+core']],
+  6: [['Push Day', 'push'], ['Pull Day', 'pull'], ['Legs & Abs', 'legs+core'], ['Push Day', 'push'], ['Pull Day', 'pull'], ['Legs & Abs', 'legs+core']]
+};
+/* ============ calculator ============ */
+const $ = id => document.getElementById(id);
+function calc() {
+  const age = +$('age').value || 14, sex = $('sex').value, h = +$('height').value || 165, w = +$('weight').value || 48;
+  const act = +$('activity').value, pace = +$('pace').value;
+  const bmr = Math.round(10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161));
+  const maint = Math.round(bmr * act);
+  const target = maint + pace;
+  const gkg = age < 16 ? 1.6 : 1.8;
+  const p = Math.round(w * gkg), f = Math.round(target * 0.25 / 9), c = Math.round((target - p * 4 - f * 9) / 4);
+  const T = (id, v) => { $('out' + id).textContent = v.toLocaleString('en-IN'); };
+  T('Maint', maint); T('Target', target); T('P', p + ' g'); T('C', c + ' g'); T('F', f + ' g');
+  $('outPs').textContent = p * 4 + ' kcal · ' + Math.round(p * 4 / target * 100) + '%';
+  $('outCs').textContent = c * 4 + ' kcal · ' + Math.round(c * 4 / target * 100) + '%';
+  $('outFs').textContent = f * 9 + ' kcal · ' + Math.round(f * 9 / target * 100) + '%';
+  $('outWater').textContent = (Math.max(2.5, w * 0.055)).toFixed(1).replace('.0', '') + '–3 L';
+  $('outPkg').textContent = gkg + ' g/kg'; $('outPkg2').textContent = gkg + ' g/kg';
+  setTimeout(() => { $('barP').style.width = (p * 4 / target * 100) + '%'; $('barC').style.width = (c * 4 / target * 100) + '%'; $('barF').style.width = (f * 9 / target * 100) + '%'; }, 60);
+  $('outWater').textContent = Math.round(Math.max(2.5, w * 0.055)) + '–3 L';
+  SFX.success();
+}
+$('calcBtn').addEventListener('click', calc);
+$('resetBtn').addEventListener('click', () => { $('age').value = 14; $('sex').value = 'm'; $('height').value = 165; $('weight').value = 48; $('activity').value = 1.5; $('pace').value = 300; calc(); });
+/* ============ workout ============ */
+function buildWeek() {
+  const eq = $('equip').value, days = +$('days').value, exp = $('exp').value;
+  const tpl = DAY_TPL[days].map(d => d.slice());
+  const week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  let di = 0; const out = [];
+  for (let i = 0; i < 7; i++) {
+    const isRest = (i >= days);
+    if (isRest) { out.push({ day: week[i], rest: true, name: days >= 5 ? 'Rest / light walk' : 'Rest day' }); continue; }
+    const [name, groups] = tpl[di % tpl.length]; di++;
+    const list = [];
+    groups.split('+').forEach(g => { (EX[eq][g] || []).forEach(e => list.push(e)); });
+    const setScale = exp === 'beginner' ? 0 : 1;
+    const maxEx = days >= 5 ? 5 : 6, reps = exp === 'beginner' ? 0 : 0;
+    out.push({ day: week[i], name: name, sub: eq === 'gym' ? 'Gym' : eq === 'db' ? 'Dumbbells' : 'Bodyweight', ex: list.slice(0, maxEx).map(e => [e[0], e[1], e[2], e[3], e[4]]) });
+  }
+  const g = $('dayGrid'); g.innerHTML = '';
+  out.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'day-card' + (d.rest ? ' rest' : '');
+    if (d.rest) {
+      el.innerHTML = '<div class="sub">' + d.day + '</div><h4>' + d.name + '</h4><p class="tip" style="margin-top:8px">' +
+        (d.name.includes('walk') ? 'A 20–30 minute walk, stretching and 8+ hours of sleep. No lifting.' : 'Full recovery: sleep, food and hydration. Muscle is built today.') + '</p>';
+    } else {
+      el.innerHTML = '<div class="sub">' + d.day + ' · ' + d.sub + '</div><h4>' + d.name + '</h4><ul class="ex-list">' +
+        d.ex.map(e => '<li><span class="n">' + e[0] + '<br><span class="tip">' + e[4] + '</span></span><span class="s">' + e[1] + '×' + e[2] + ' · ' + e[3] + '</span></li>').join('') + '</ul>';
+    }
+    g.appendChild(el);
+  });
+}
+$('equip').addEventListener('change', () => { buildWeek(); SFX.whoosh(); });
+$('days').addEventListener('change', () => { buildWeek(); SFX.whoosh(); });
+$('exp').addEventListener('change', () => { buildWeek(); SFX.whoosh(); });
+/* progression table */
+(function () {
+  const rows = [
+    ['Week 1–2', 'Learn form with light weight. Stay 2 reps shy of failure.', 'RPE 6'],
+    ['Week 3–4', 'Add reps each session until you hit the top of the range.', 'RPE 7'],
+    ['Week 5–6', 'Top of the range? Add 2–2.5 kg (or 1–2 reps for bodyweight).', 'RPE 8'],
+    ['Week 7–8', 'Add a set to your first exercise of each session.', 'RPE 8–9'],
+    ['Week 9+', 'Re-test: new 8-rep max, then restart the ladder.', 'Deload if beat-up']
+  ];
+  $('progTable').innerHTML = rows.map(r => '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td class="mono">' + r[2] + '</td></tr>').join('');
+})();
+/* ============ meals ============ */
+const MEALS = {
+  veg: [
+    ['Breakfast', 'Oats + banana + peanut butter bowl', ['Vegetarian oats: 60 g oats, 1 banana, 15 g peanut butter, 200 ml toned milk', '2 soaked almonds halves', '1 tsp honey'], 520, 20],
+    ['Lunch', 'Dal–chawal–sabzi thali', ['200 g rice', '200 g dal tadka', 'Seasonal sabzi + salad', '1 bowl curd'], 650, 22],
+    ['Post-Workout', 'Banana–peanut butter shake', ['250 ml toned milk', '1 banana', '10 g peanut butter'], 380, 15],
+    ['Dinner', 'Roti + paneer bhurji', ['3 rotis', '200 g paneer bhurji', 'Mint chutney'], 620, 28],
+    ['Evening Snack', 'Roasted chana', ['50 g roasted chana', '1 seasonal fruit'], 300, 12]
+  ],
+  egg: [
+    ['Breakfast', 'Oats + boiled eggs', ['60 g oats with 250 ml toned milk', '3 boiled eggs', '1 banana'], 560, 30],
+    ['Lunch', 'Dal–chawal thali + egg', ['200 g rice', '200 g dal', '1 egg curry / bhurji', 'Salad + curd'], 680, 32],
+    ['Post-Workout', 'Banana milkshake', ['300 ml toned milk', '1 banana', '10 g honey'], 330, 12],
+    ['Post-Workout+', 'Boiled egg snack', ['2 boiled eggs', '1 seasonal fruit'], 170, 14],
+    ['Dinner', 'Roti + egg bhurji + sabzi', ['3 rotis', '3-egg bhurji', 'Sabzi'], 620, 30]
+  ],
+  nonveg: [
+    ['Breakfast', 'Oats + boiled eggs', ['60 g oats with 250 ml milk', '3 boiled eggs', '1 banana'], 560, 30],
+    ['Lunch', 'Chicken–rice thali', ['200 g rice', '150 g chicken curry', 'Dal + salad'], 750, 40],
+    ['Post-Workout', 'Banana milkshake', ['300 ml toned milk', '1 banana', '10 g honey'], 330, 12],
+    ['Dinner', 'Roti + chicken bhurji', ['3 rotis', '150 g chicken bhurji', 'Sabzi'], 650, 38],
+    ['Evening Snack', 'Greek yogurt / curd + fruit', ['200 g curd', '1 seasonal fruit'], 220, 12]
+  ]
+};
+function buildMeals(diet) {
+  const items = MEALS[diet], g = $('mealGrid'); g.innerHTML = '';
+  let cal = 0, pro = 0;
+  items.forEach(m => {
+    cal += m[3]; pro += m[4];
+    const el = document.createElement('div');
+    el.className = 'card meal-card';
+    el.innerHTML = '<div class="top"><div><span class="tag">' + m[0] + '</span><h4>' + m[1] + '</h4></div></div><ul>' + m[2].map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+      '<div class="kv"><span><b>' + m[3] + '</b> kcal</span><span><b>' + m[4] + ' g</b> protein</span></div>';
+    g.appendChild(el);
+  });
+  $('mealTotals').innerHTML = '<div class="tb"><div class="l">Day Total</div><div class="v">' + cal + ' kcal</div></div>' +
+    '<div class="tb"><div class="l">Protein</div><div class="v">' + pro + ' g</div></div>' +
+    '<div class="tb"><div class="l"> Meals</div><div class="v">' + items.length + '</div></div>' +
+    '<div class="tb"><div class="l">Match to Target</div><div class="v" style="font-size:15px">Step 1 → ' + (cal) + ' kcal</div></div>';
+}
+$('dietTabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('#dietTabs .tab').forEach(b => b.classList.toggle('on', b === t));
+  buildMeals(t.dataset.diet); SFX.whoosh();
+});
+/* ============ tracker ============ */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function buildTrack() {
+  const tb = $('trackBody'); tb.innerHTML = '';
+  const saved = JSON.parse(localStorage.getItem('bulktrack') || '[]');
+  DAYS.forEach((d, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="mono">' + d + '</td>' + [0, 1, 2, 3, 4].map(k => '<td><input type="number" step="0.1" data-day="' + i + '" data-k="' + k + '" value="' + (saved[i] && saved[i][k] ? saved[i][k] : '') + '"></td>').join('') +
+      '<td><input type="text" data-day="' + i + '" data-k="5" value="' + (saved[i] && saved[i][5] ? saved[i][5] : '') + '" placeholder="Y / N"></td>';
+    tb.appendChild(tr);
+  });
+}
+buildTrack();
+$('trackBody').addEventListener('input', e => {
+  const inp = e.target; if (!inp.dataset.day) return;
+  const saved = JSON.parse(localStorage.getItem('bulktrack') || '[[],[],[],[],[],[],[]]');
+  saved[+inp.dataset.day] = saved[+inp.dataset.day] || [];
+  saved[+inp.dataset.day][+inp.dataset.k] = inp.value;
+  localStorage.setItem('bulktrack', JSON.stringify(saved));
+});
+$('analyzeBtn').addEventListener('click', () => {
+  const rows = [...document.querySelectorAll('#trackBody tr')].map(tr => [...tr.querySelectorAll('input')].map(i => i.value));
+  const cal = rows.map(r => +r[1] || 0), pro = rows.map(r => +r[2] || 0), wat = rows.map(r => +r[3] || 0), slp = rows.map(r => +r[4] || 0), wts = rows.map(r => +r[5] || 0).filter(Boolean);
+  const avg = a => a.reduce((s, x) => s + x, 0) / (a.filter(Boolean).length || 1);
+  const filled = rows.filter(r => +r[1]).length;
+  $('trackStats').innerHTML = filled ? '<div class="stat-grid">' +
+    '<div class="stat"><div class="l">Avg Calories</div><div class="v" id="sCal">' + Math.round(avg(cal)) + '</div></div>' +
+    '<div class="stat"><div class="l">Avg Protein</div><div class="v" id="sPro">' + Math.round(avg(pro)) + ' g</div></div>' +
+    '<div class="stat"><div class="l">Avg Water</div><div class="v">' + (avg(wat) || 0).toFixed(1) + ' L</div></div>' +
+    '<div class="stat"><div class="l">Avg Sleep</div><div class="v">' + (avg(slp) || 0).toFixed(1) + ' h</div></div>' +
+    '<div class="stat"><div class="l">Avg Weight</div><div class="v">' + (wts.length ? (wts.reduce((s, x) => s + x, 0) / wts.length).toFixed(1) + ' kg' : '—') + '</div></div></div>'
+    : '';
+  const v = $('verdict');
+  if (!filled) { v.innerHTML = '<div class="verdict">Fill at least a few days first — enter your calories, protein, water, sleep and weight above, then press Analyze again.</div>'; SFX.warn(); return; }
+  const target = parseInt($('outTarget').textContent.replace(/[^\d]/g, '')) || 0;
+  let msg = '', cls = 'good';
+  if (target && avg(cal) < target - 150) { msg = 'You\'re eating <b>' + Math.round(target - avg(cal)) + ' kcal below target</b>. Add one energy-dense snack (banana + peanut butter, or a glass of full-fat milk with dates) and re-check in 2 weeks.'; cls = 'bad'; SFX.warn(); }
+  else if (avg(pro) < 1.2 * (+$('weight').value || 48)) { msg = 'Calories look fine, but protein is low at <b>' + Math.round(avg(pro)) + ' g/day</b>. Add a protein source to every meal — dal, paneer, curd, eggs or chicken.'; cls = 'bad'; SFX.warn(); }
+  else if (avg(slp) && avg(slp) < 7) { msg = 'Food is on track but sleep is averaging <b>' + avg(slp).toFixed(1) + ' hours</b>. Muscle recovery happens in bed — shift bedtime 1 hour earlier.'; cls = 'bad'; SFX.warn(); }
+  else if (avg(wat) && avg(wat) < 2) { msg = 'Food and sleep are fine — water is low. Keep a bottle at your desk and drink a glass with every meal.'; cls = 'bad'; SFX.warn(); }
+  else { msg = '<b>On track.</b> Keep the same plan for another 2 weeks, keep adding reps or weight, and compare your weekly average weight — aim for +0.25 to 0.5 kg per week.'; SFX.success(); }
+  v.innerHTML = '<div class="verdict ' + cls + '">' + msg + '</div>';
+});
+$('clearBtn').addEventListener('click', () => { localStorage.removeItem('bulktrack'); buildTrack(); $('trackStats').innerHTML = ''; $('verdict').innerHTML = ''; });
+/* rings on scroll */
+const ringIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { $('ringSleep').style.strokeDashoffset = 283 * (1 - 0.9); $('ringWater').style.strokeDashoffset = 283 * (1 - 0.75); $('ringRest').style.strokeDashoffset = 283 * (1 - 0.66); ringIO.unobserve(en.target); } }), { threshold: 0.4 });
+ringIO.observe(document.getElementById('recovery'));
+/* init */
+calc(); buildWeek(); buildMeals('veg');
+</script>
+</body>
+</html>
